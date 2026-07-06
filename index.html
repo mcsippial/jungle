@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jungle Roam — Pass 1</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  html, body { margin:0; padding:0; overflow:hidden; height:100%; background:#0F5A32;
+    font-family: ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif; }
+  canvas { display:block; }
+
+  #overlay { position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    background:rgba(20,8,30,.42); z-index:10; cursor:pointer; }
+  #card { text-align:center; background:rgba(42,14,58,.88); border:3px solid #F5C518;
+    box-shadow:10px 10px 0 rgba(42,14,58,.55); border-radius:14px; padding:34px 52px; color:#F6E7C1; }
+  #card h1 { margin:0; font-size:44px; letter-spacing:10px; color:#F5C518; font-weight:800; }
+  #card .sub { margin:6px 0 18px; color:#7FC241; letter-spacing:4px; text-transform:uppercase; font-size:12px; }
+  #card .controls { margin:0 0 16px; color:#F6E7C1; font-size:15px; letter-spacing:1px; }
+  #card .cta { margin:0; color:#E0218A; font-weight:700; letter-spacing:3px; text-transform:uppercase;
+    font-size:13px; animation:pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:.55} 50%{opacity:1} }
+
+  #hint { position:fixed; left:50%; bottom:26px; transform:translateX(-50%);
+    background:rgba(42,14,58,.82); color:#F6E7C1; border:2px solid #7FC241; border-radius:999px;
+    padding:9px 20px; font-size:13px; letter-spacing:1px; opacity:0; transition:opacity .8s; z-index:9;
+    pointer-events:none; white-space:nowrap; }
+  #hint.show { opacity:1; }
+
+  #meters { position:fixed; left:20px; bottom:20px; display:flex; flex-direction:column; gap:9px; z-index:9;
+    pointer-events:none; }
+  .meter { display:flex; align-items:center; gap:8px; opacity:0; transition:opacity .7s; }
+  .meter.show { opacity:1; }
+  .meter .label { color:#F6E7C1; font-size:10px; letter-spacing:2px; text-transform:uppercase; width:52px;
+    text-shadow:1px 1px 0 rgba(42,14,58,.9); text-align:right; }
+  .meter .bar { width:140px; height:10px; background:rgba(42,14,58,.85); border:2px solid #2A0E3A;
+    border-radius:6px; overflow:hidden; }
+  .meter .fill { height:100%; width:100%; border-radius:3px; transition:width .4s; }
+
+  #dot { position:fixed; left:50%; top:50%; width:5px; height:5px; margin:-2px 0 0 -2px; border-radius:50%;
+    background:rgba(246,231,193,.9); z-index:8; display:none; }
+
+  #err { position:fixed; top:10px; left:10px; color:#ffb0b0; background:rgba(60,0,0,.85);
+    font:12px monospace; padding:8px 10px; border-radius:6px; display:none; z-index:20; max-width:80vw; }
+</style>
+</head>
+<body>
+  <div id="overlay">
+    <div id="card">
+      <h1>JUNGLE ROAM</h1>
+      <p class="sub">pass 1 &middot; pop-art jungle</p>
+      <p class="controls">WASD move &middot; mouse look &middot; SHIFT sprint &middot; SPACE jump &middot; V camera</p>
+      <p class="cta" id="cta">click to play</p>
+    </div>
+  </div>
+  <div id="hint">WASD move &middot; mouse look &middot; SHIFT sprint &middot; SPACE jump &middot; V camera</div>
+  <div id="meters">
+    <div class="meter" id="m-health"><span class="label">Health</span><div class="bar"><div class="fill" style="background:#E23B2E"></div></div></div>
+    <div class="meter" id="m-hunger"><span class="label">Hunger</span><div class="bar"><div class="fill" style="background:#F5C518"></div></div></div>
+  </div>
+  <div id="dot"></div>
+  <div id="err"></div>
+  <script src="vendor/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
